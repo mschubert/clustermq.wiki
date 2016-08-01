@@ -1,4 +1,4 @@
 ## Setting up the scheduler
 
 * [LSF](LSF)
-* currently, no other schedulers are supported
+* if you want another scheduler, [open an issue](https://github.com/mschubert/clustermq/issues/new)
