@@ -1,7 +1,7 @@
 In your `~/.Rprofile`, set the following options:
 
 ```
-options = (
+options(
     clustermq.scheduler = "lsf",
     clustermq.template.lsf = "/path/to/file/below"
 )
