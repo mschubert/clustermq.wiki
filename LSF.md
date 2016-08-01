@@ -1,8 +1,10 @@
 In your `~/.Rprofile`, set the following options:
 
 ```
-clustermq.scheduler = "lsf"
-clustermq.template.lsf = "/path/to/file/below"
+options = (
+    clustermq.scheduler = "lsf",
+    clustermq.template.lsf = "/path/to/file/below"
+)
 ```
 
 The option `clustermq.template.lsf` should point to a file like the one below.
