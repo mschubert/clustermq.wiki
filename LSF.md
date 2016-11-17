@@ -7,13 +7,7 @@ options(
 )
 ```
 
-The option `clustermq.template.lsf` should point to a file like the one below.
-
-`#BSUB-*` defines command-line arguments to the `bsub` program.
-
-* Memory: defined by `BSUB-M` and `BSUB-R`. Check your local setup if the memory values supplied are MiB or KiB, default is `4096` if not requesting memory when calling `Q()`
-* Queue: `BSUB-q default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
-* Other options: see [the LSF documentation](http://www.vub.ac.be/BFUCC/LSF/man/bsub.1.html). Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables.
+The option `clustermq.template.lsf` should point to a LSF template file like the one below.
 
 ```
 #BSUB-J {{ job_name }}                  # name of the job / array jobs
@@ -27,4 +21,10 @@ R --no-save --no-restore -e \
     'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory }})'
 ```
 
-Once this is done, the package will no longer warn you of the missing options.
+In this file, `#BSUB-*` defines command-line arguments to the `bsub` program.
+
+* Memory: defined by `BSUB-M` and `BSUB-R`. Check your local setup if the memory values supplied are MiB or KiB, default is `4096` if not requesting memory when calling `Q()`
+* Queue: `BSUB-q default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
+* For other options, see [the LSF documentation](http://www.vub.ac.be/BFUCC/LSF/man/bsub.1.html). Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables.
+
+Once this is done, the package will use your settings and no longer warn you of the missing options.
