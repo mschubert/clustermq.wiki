@@ -37,7 +37,7 @@ This is a feature comparison of R packages that provide high-level parallelizati
 
 | | clustermq | BatchJobs | multicore, snow, parallel |
 | --- | --- | --- | --- | --- |
-| Parallelization | jobs | jobs or threads | processes or sockets (snow) |
+| Parallelization | jobs | jobs or threads | processes or sockets<sup>[`snow`](https://cran.r-project.org/web/packages/snow/index.html)</sup> |
 | Schedulers | LSF | LSF, SGE, Torque, SLURM | none |
 | Scalability | high | moderate<sup>[BatchJobs#96](https://github.com/tudo-r/BatchJobs/issues/96)</sup> | low |
 | Reproducible seeds | yes | yes | partial |
