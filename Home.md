@@ -42,7 +42,7 @@ This is a feature comparison of R packages that provide high-level parallelizati
 | Scalability | high | moderate<sup>[BatchJobs#96](https://github.com/tudo-r/BatchJobs/issues/96)</sup> | low |
 | Reproducible seeds | yes | yes | partial |
 | Backend | [ZeroMQ](http://zeromq.org/) | [SQLite](https://sqlite.org/) | [`fork()`](https://en.wikipedia.org/wiki/Fork_(system_call)) |
-| Load balancing | yes | no | if `mc.preschedule=FALSE` |
+| Load balancing | yes | no | yes<sup>`mc.preschedule=FALSE`</sup> |
 | Disk I/O | none | all arguments to call, per call | none |
 | Overhead | TCP/IP packet per chunk | R process per function call | negligible |
 | Transparent remote access | yes | no | no |
