@@ -45,6 +45,6 @@ This is a feature comparison of R packages that provide high-level parallelizati
 | Load balancing | yes | no | yes<sup>`mc.preschedule=FALSE`</sup> |
 | Disk I/O | none | all arguments to call, per call | none |
 | Overhead | TCP/IP packet per chunk | R process per function call | negligible |
-| Transparent remote access | yes | no | no |
+| Transparent remote access | yes (experimental) | no | no |
 
 ### Performance
