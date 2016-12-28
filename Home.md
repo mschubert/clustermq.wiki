@@ -33,7 +33,7 @@ You can also use the schedulers above [from your local machine via SSH](SSH).
 
 ### Features
 
-This is a feature comparison of R packages that provide high-level parallelization of function calls from within R. We do not consider low-level APIs that require substantial code engineering (such as [rmpi](https://cran.r-project.org/web/packages/Rmpi/index.html) and [nws](https://cran.r-project.org/web/packages/nws/index.html)) or full-fledged workflow systems (such as [flowr](https://github.com/sahilseth/flowr) or [Snakemake](https://snakemake.readthedocs.io/en/latest/)).
+This is a feature comparison of R packages that provide high-level parallelization of function calls from within R. We do not consider low-level APIs that require substantial code engineering (such as [`rmpi`](https://cran.r-project.org/web/packages/Rmpi/index.html) and [`nws`](https://cran.r-project.org/web/packages/nws/index.html)) or full-fledged workflow systems (such as [`flowr`](https://github.com/sahilseth/flowr) or [Snakemake](https://snakemake.readthedocs.io/en/latest/)). We also ignore the [`batch`](https://cran.r-project.org/web/packages/batch/index.html) package that was last updated in 2013 and superseded by [`BatchJobs`](https://github.com/tudo-r/BatchJobs).
 
 | | clustermq | BatchJobs | multicore, snow, parallel |
 | --- | --- | --- | --- | --- |
