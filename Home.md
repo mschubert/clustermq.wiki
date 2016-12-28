@@ -28,3 +28,22 @@ An HPC cluster's scheduler ensures that computing jobs are distributed to availa
 * if you want another scheduler, [open an issue](https://github.com/mschubert/clustermq/issues/new)
 
 You can also use the schedulers above [from your local machine via SSH](SSH).
+
+## Comparison to other packages
+
+### Features
+
+This is a feature comparison of R packages that provide high-level parallelization of function calls from within R. We do not consider low-level APIs that require substantial code engineering (such as [rmpi](https://cran.r-project.org/web/packages/Rmpi/index.html) and [nws](https://cran.r-project.org/web/packages/nws/index.html)) or full-fledged workflow systems (such as [flowr](https://github.com/sahilseth/flowr) or [Snakemake](https://snakemake.readthedocs.io/en/latest/)).
+
+| | clustermq | BatchJobs | multicore, snow, parallel |
+| --- | --- | --- | --- | --- |
+| Parallelization | jobs | jobs or threads | threads |
+| Schedulers | LSF | LSF, SGE, Torque, SLURM | none |
+| Scalability | high | moderate | low |
+| Reproducible seeds | yes | yes | partial |
+| Backend | ZeroMQ | SQLite | fork() |
+| Load balancing | yes | no | ? |
+| Disk I/O | none | all arguments to call, per call | none |
+| Overhead | TCP/IP packet per chunk | R process per function call | negligible |
+
+### Performance
