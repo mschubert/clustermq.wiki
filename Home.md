@@ -33,7 +33,7 @@ You can also use the schedulers above [from your local machine via SSH](SSH).
 
 ### Features
 
-This is a feature comparison of R packages that provide high-level parallelization of function calls from within R. The goal is to have the equivalent of an `lapply()` for HPC schedulers.
+This is a feature comparison of R packages that provide high-level parallelization of function calls from within R. The goal is to have the equivalent of an `lapply()` for HPC schedulers that can be used with one line of code.
 
 It is not designed to provide optimal low-level cluster configuration (such as [`rmpi`](https://cran.r-project.org/web/packages/Rmpi/index.html), [`nws`](https://cran.r-project.org/web/packages/nws/index.html), but also [`snow`](https://cran.r-project.org/package=snow)) or a full-fledged workflow system (such as [`flowr`](https://github.com/sahilseth/flowr) or [Snakemake](https://snakemake.readthedocs.io/en/latest/)).
 
