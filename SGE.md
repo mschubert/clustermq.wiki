@@ -1,0 +1,29 @@
+In your `~/.Rprofile`, set the following options:
+
+```
+options(
+    clustermq.scheduler = "sge",
+    clustermq.template.lsf = "/path/to/file/below"
+)
+```
+
+The option `clustermq.template.sge` should point to a SGE template file like the one below.
+
+```
+#$ -N {{ job_name }}               # job name
+#$ -q default                      # submit to queue named "default"
+#$ -j y                            # combine stdout/error in one file
+#$ -o {{ log_file | /dev/null }}   # output file
+#$ -cwd                            # use pwd as work dir
+#$ -V                              # use environment variable
+
+R --no-save --no-restore -e \
+    'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory }})'
+```
+
+In this file, `#$-*` defines command-line arguments to the `bsub` program.
+
+* Queue: `$ -q default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
+* For other options, see [the SGE documentation](http://gridscheduler.sourceforge.net/htmlman/manuals.html). Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables.
+
+Once this is done, the package will use your settings and no longer warn you of the missing options.
