@@ -21,7 +21,7 @@ R --no-save --no-restore -e \
     'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory }})'
 ```
 
-In this file, `#$-*` defines command-line arguments to the `bsub` program.
+In this file, `#$-*` defines command-line arguments to the `qsub` program.
 
 * Queue: `$ -q default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
 * For other options, see [the SGE documentation](http://gridscheduler.sourceforge.net/htmlman/manuals.html). Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables.
