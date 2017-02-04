@@ -1,5 +1,3 @@
-
-
 ## Installing the package
 
 As this package is not yet available on [CRAN](https://cran.r-project.org/), the recommended way to install is via [`devtools`](https://github.com/hadley/devtools).
@@ -24,6 +22,8 @@ devtools::install_github('krlmlr/ulimit') # protect workers from memory overflow
 
 An HPC cluster's scheduler ensures that computing jobs are distributed to available worker nodes. Hence, this is what `clustermq` interfaces with in order to do computations. See the links below to set up the respective schedulers.
 
+* [LSF](LSF)
+* [LSF](SGE)
 * [LSF](LSF)
 * if you want another scheduler, [open an issue](https://github.com/mschubert/clustermq/issues/new)
 
