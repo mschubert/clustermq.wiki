@@ -33,6 +33,11 @@ ssh <user@host>
 # test port forwarding from 54709 remote to 6687 local (ports are random)
 # if the fails you will not be able to use clustermq via SSH
 ssh -R 54709:localhost:6687 <user@host>
+
+# test your remote forward *on host*
+# this creates a forward that is accessible from the host network,
+#   not only from localhost there
+ssh -g -N -L 57121:localhost:6123 localhost
 ```
 
 If you get a warning or error try again with `ssh -v` to enable verbose output.
