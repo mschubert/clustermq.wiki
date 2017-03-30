@@ -27,6 +27,7 @@ make sure that each step of your SSH connection works by typing the following co
 
 ```sh
 # test your ssh login that you set up in ~/.ssh/config
+# if this fails you have not set up SSH correctly
 ssh <user@host>
 
 # test port forwarding from 54709 remote to 6687 local (ports are random)
