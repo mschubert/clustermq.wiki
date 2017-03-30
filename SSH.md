@@ -37,7 +37,24 @@ ssh -R 54709:localhost:6687 <user@host>
 # test your remote forward *on host*
 # this creates a forward that is accessible from the host network,
 #   not only from localhost there
-ssh -g -N -L 57121:localhost:6123 localhost
+ssh -g -N -L 6123:localhost:54709 localhost
 ```
 
 If you get a warning or error try again with `ssh -v` to enable verbose output.
+
+If everything worked, you should have 2 SSH sessions still open:
+
+* the forward (`-R`) you started from your local machine
+* the forward (`-L`) you started from your remote machine
+
+Now, we can check if everything plays together nicely:
+
+```sh
+# set up an echo server using netcat on your local machine
+# this should be the same port as the -R above
+nc -l -p 6687
+
+# test the forward *from the remote machine*
+nc localhost 6123
+> write something that should show up on your local machine
+```
