@@ -23,7 +23,7 @@ If the terminal is stuck at
 Connecting <user@host> via SSH ...
 ```
 
-make sure that each step of your SSH connection works by typing the following commands and make sure that you don't get errors or warnings in each step:
+make sure that each step of your SSH connection works by typing the following commands in your terminal and make sure that you don't get errors or warnings in each step:
 
 ```sh
 # test your ssh login that you set up in ~/.ssh/config
