@@ -55,6 +55,7 @@ Now, we can check if everything plays together nicely:
 nc -l -p 6687
 
 # test the forward *from the remote machine*
+# this time, we connect to the local network forward we set up
 nc localhost 6123
 > write something that should show up on your local machine
 ```
