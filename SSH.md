@@ -1,3 +1,5 @@
+## Setup
+
 There are reasons why you might prefer to not to work on the computing cluster directly but rather on your local machine instead. [Rstudio](https://www.rstudio.com/) is an excellent local IDE, it's more responsive than and feature-rich than browser-based solutions ([RStudio server](https://www.rstudio.com/products/rstudio/download-server/), [Project Jupyter](http://jupyter.org/)), and it avoids X forwarding issues when you want to look at plots you just made.
 
 Using this setup, however, you lost access to the computing cluster. Instead, you had to copy your data there, and then submit individual scripts as jobs, aggregating the data in the end again. `clustermq` is trying to solve this by providing a transparent SSH interface (available in the [`develop`](https://github.com/mschubert/clustermq/tree/develop) branch).
@@ -12,3 +14,22 @@ options(
 ```
 
 We recommend that you [set up SSH keys](https://www.digitalocean.com/community/tutorials/how-to-configure-ssh-key-based-authentication-on-a-linux-server) for password-less login.
+
+## Troubleshooting
+
+If the terminal is stuck at
+
+```
+Connecting <user@host> via SSH ...
+```
+
+make sure that each step of your SSH connection works by typing the following commands and make sure that you don't get errors or warnings in each step:
+
+```sh
+# test your ssh login that you set up in ~/.ssh/config
+ssh <user@host>
+
+# test port forwarding from 54709 remote to 6687 local (ports are random)
+# if the fails you will not be able to use clustermq via SSH
+ssh -R 54709:localhost:6687 <user@host>
+```
