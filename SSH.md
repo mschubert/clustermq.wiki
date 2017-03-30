@@ -33,3 +33,5 @@ ssh <user@host>
 # if the fails you will not be able to use clustermq via SSH
 ssh -R 54709:localhost:6687 <user@host>
 ```
+
+If you get a warning or error try again with `ssh -v` to enable verbose output.
