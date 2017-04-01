@@ -16,6 +16,7 @@ The option `clustermq.template.lsf` should point to a LSF template file like the
 #BSUB-M {{ memory | 4096 }}             # Memory requirements in Mbytes
 #BSUB-R rusage[mem={{ memory | 4096 }}] # Memory requirements in Mbytes
 #BSUB-q default                         # name of the queue
+##BSUB-W {{ walltime }}                 # walltime of Q() call; not used by default
 
 R --no-save --no-restore -e \
     'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory }})'
