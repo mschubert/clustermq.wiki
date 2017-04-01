@@ -26,6 +26,7 @@ In this file, `#BSUB-*` defines command-line arguments to the `bsub` program.
 
 * Memory: defined by `BSUB-M` and `BSUB-R`. Check your local setup if the memory values supplied are MiB or KiB, default is `4096` if not requesting memory when calling `Q()`
 * Queue: `BSUB-q default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
+* Walltime: `BSUB-W {{ walltime }}`. Set the maximum time a job is allowed to run before being killed. The default here is to disable this line. If you enable it, enter a fixed value or pass the `walltime` argument to each function call.
 * For other options, see [the LSF documentation](http://www.vub.ac.be/BFUCC/LSF/man/bsub.1.html) and add them via `#BSUB-*` (where `*` represents the argument)
 * Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables
 
