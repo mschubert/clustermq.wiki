@@ -23,7 +23,7 @@ If the terminal is stuck at
 Connecting <user@host> via SSH ...
 ```
 
-make sure that each step of your SSH connection works by typing the following commands in your terminal and make sure that you don't get errors or warnings in each step:
+make sure that each step of your SSH connection works by typing the following commands in your **local** terminal and make sure that you don't get errors or warnings in each step:
 
 ```sh
 # test your ssh login that you set up in ~/.ssh/config
@@ -33,6 +33,13 @@ ssh <user@host>
 # test port forwarding from 54709 remote to 6687 local (ports are random)
 # if the fails you will not be able to use clustermq via SSH
 ssh -R 54709:localhost:6687 <user@host>
+```
+
+Similarly, make sure these commands work on the **remote** machine:
+
+```sh
+# this needs to be configured for your user and password-less
+ssh localhost
 
 # test your remote forward *on host*
 # this creates a forward that is accessible from the host network,
