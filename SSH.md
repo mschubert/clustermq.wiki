@@ -54,7 +54,7 @@ If everything worked, you should have 2 SSH sessions still open:
 * the forward (`-R`) you started from your local machine
 * the forward (`-L`) you started from your remote machine
 
-Now, we can check if everything plays together nicely:
+Now, we can check with [`netcat`](https://en.wikipedia.org/wiki/Netcat) if everything plays together nicely:
 
 ```sh
 # set up an echo server using netcat on your local machine
