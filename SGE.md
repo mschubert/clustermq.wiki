@@ -1,6 +1,6 @@
 In your `~/.Rprofile`, set the following options:
 
-```
+```r
 options(
     clustermq.scheduler = "sge",
     clustermq.template.lsf = "/path/to/file/below"
@@ -9,7 +9,7 @@ options(
 
 The option `clustermq.template.sge` should point to a SGE template file like the one below.
 
-```
+```r
 #$ -N {{ job_name }}               # job name
 #$ -q default                      # submit to queue named "default"
 #$ -j y                            # combine stdout/error in one file
