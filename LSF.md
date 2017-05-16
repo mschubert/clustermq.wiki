@@ -1,6 +1,6 @@
 In your `~/.Rprofile`, set the following options:
 
-```
+```r
 options(
     clustermq.scheduler = "lsf",
     clustermq.template.lsf = "/path/to/file/below"
@@ -9,7 +9,7 @@ options(
 
 The option `clustermq.template.lsf` should point to a LSF template file like the one below.
 
-```
+```r
 #BSUB-J {{ job_name }}                  # name of the job / array jobs
 #BSUB-g {{ job_group | /rzmq }}         # group the job belongs to
 #BSUB-o {{ log_file | /dev/null }}      # stdout + stderr
