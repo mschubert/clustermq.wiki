@@ -49,7 +49,7 @@ For a full list of R packages available in the different categories, see the [CR
 | Load balancing | yes | no | yes<sup>`mc.preschedule=FALSE`</sup> |
 | Disk I/O | none | all arguments to call, per call<sup>2</sup> | none |
 | Overhead | TCP/IP packet per chunk | R process per function call<sup>2</sup> | negligible |
-| Transparent remote access | yes (experimental) | no | no |
+| Transparent remote access | yes | SSH workers but not scheduler | no |
 
 <sup>1</sup> There is also a [`batch`](https://cran.r-project.org/web/packages/batch/index.html) package that was last updated in 2013 and superseded by [`BatchJobs`](https://github.com/tudo-r/BatchJobs)<br/>
 <sup>2</sup> The documentation states one R process per chunk
