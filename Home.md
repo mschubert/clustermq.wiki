@@ -40,7 +40,7 @@ It is not designed to provide optimal low-level cluster configuration (such as [
 For a full list of R packages available in the different categories, see the [CRAN HPC view](https://cran.r-project.org/web/views/HighPerformanceComputing.html).
 
 | | clustermq | BatchJobs<sup>1</sup> | multicore, parallel |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | Parallelization | jobs | jobs or processes | processes |
 | Schedulers | LSF, SGE, SLURM | LSF, SGE, Torque, PBS, SLURM | none |
 | Scalability | high | moderate<sup>[BatchJobs#96](https://github.com/tudo-r/BatchJobs/issues/96)</sup> | low |
