@@ -12,7 +12,7 @@ The option `clustermq.template.slurm` should point to a SLURM template file like
 ```r
 #!/bin/sh
 #SBATCH --job-name={{ job_name }}
-#SBATCH --queue=default
+#SBATCH --partition=default
 #SBATCH --output={{ log_file | /dev/null }}
 #SBATCH --error={{ log_file | /dev/null }}
 #SBATCH --mem-per-cpu={{ memory | 4096 }}
@@ -23,7 +23,7 @@ R --no-save --no-restore -e \
 
 In this file, `#SBATCH` defines command-line arguments to the `sbatch` program.
 
-* Queue: `SBATCH --queue default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
+* Queue: `SBATCH --partition default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
 * For other options, see [the SLURM documentation](https://slurm.schedmd.com/sbatch.html). Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables.
 
 Once this is done, the package will use your settings and no longer warn you of the missing options.
