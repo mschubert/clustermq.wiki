@@ -3,13 +3,14 @@ In your `~/.Rprofile`, set the following options:
 ```r
 options(
     clustermq.scheduler = "slurm",
-    clustermq.template.lsf = "/path/to/file/below"
+    clustermq.template.slurm = "/path/to/file/below"
 )
 ```
 
 The option `clustermq.template.slurm` should point to a SLURM template file like the one below.
 
 ```r
+#!/bin/sh
 #SBATCH --job-name={{ job_name }}
 #SBATCH --queue=default
 #SBATCH --output={{ log_file | /dev/null }}
