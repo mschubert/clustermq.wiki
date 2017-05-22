@@ -18,7 +18,7 @@ The option `clustermq.template.slurm` should point to a SLURM template file like
 #SBATCH --mem-per-cpu={{ memory | 4096 }}
 
 R --no-save --no-restore -e \
-    'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory }})'
+    'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory | 4096 }})'
 ```
 
 In this file, `#SBATCH` defines command-line arguments to the `sbatch` program.
