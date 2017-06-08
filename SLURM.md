@@ -23,7 +23,7 @@ R --no-save --no-restore -e \
 
 In this file, `#SBATCH` defines command-line arguments to the `sbatch` program.
 
-* Queue: `SBATCH --partition default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name
+* Queue: `SBATCH --partition default`. Use the queue with name *default*. This will most likely not exist on your system, so choose the right name (or comment out this line with an additional `#`)
 * For other options, see [the SLURM documentation](https://slurm.schedmd.com/sbatch.html). Do not change the identifiers in curly braces (`{{ ... }}`), as they are used to fill in the right variables.
 
 Once this is done, the package will use your settings and no longer warn you of the missing options.
