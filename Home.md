@@ -1,4 +1,16 @@
-## Installing the package
+## Installation
+
+### ZeroMQ
+
+The `rzmq` package (which this package depends on) needs the system library ZeroMQ.
+
+```
+sudo apt-get install -y libzmq3-dev # Ubuntu, Debian
+```
+
+More details can be found at the [rzmq project README](https://github.com/ropensci/rzmq#installation).
+
+### R package
 
 As this package is not yet available on [CRAN](https://cran.r-project.org/), the recommended way to install is via [`devtools`](https://github.com/hadley/devtools).
 
