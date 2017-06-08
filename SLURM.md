@@ -1,4 +1,4 @@
-In your `~/.Rprofile`, set the following options:
+In your `~/.Rprofile` on your computing cluster, set the following options:
 
 ```r
 options(
