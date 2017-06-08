@@ -6,6 +6,7 @@ The `rzmq` package (which this package depends on) needs the system library Zero
 
 ```sh
 sudo apt-get install -y libzmq3-dev # Ubuntu, Debian
+brew install zeromq # Homebrew, Linuxbrew
 ```
 
 More details can be found at the [rzmq project README](https://github.com/ropensci/rzmq#installation).
