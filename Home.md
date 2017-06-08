@@ -4,7 +4,7 @@
 
 The `rzmq` package (which this package depends on) needs the system library ZeroMQ.
 
-```
+```sh
 sudo apt-get install -y libzmq3-dev # Ubuntu, Debian
 ```
 
