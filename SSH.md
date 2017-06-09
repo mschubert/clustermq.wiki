@@ -37,15 +37,10 @@ ssh -R 54709:localhost:6687 <user@host>
 
 If you get a warning or error try again with `ssh -v` to enable verbose output.
 
-Now, we can check with [`netcat`](https://en.wikipedia.org/wiki/Netcat) if the forward is working:
+If the forward itself works, set the following option in your `~/Rprofile`:
 
-```sh
-# set up an echo server using netcat on your local machine
-# this should be the same port as the -R above
-nc -l -p 6687
-
-# test the forward *from the remote machine*
-# this time, we connect to the forward we set up
-nc localhost 54709
-> write something that should show up on your local machine
 ```
+options(clustermq.ssh.log = "~/ssh_proxy.log")
+```
+
+This will create a log file *on the remote server*.
