@@ -19,6 +19,7 @@ The stable version of the package is available on the [`master`](https://github.
 
 ```r
 # install.packages('devtools')
+devtools::install_github('ropensci/rzmq') # this is required until XREQ/XREP sockets are on CRAN
 devtools::install_github('mschubert/clustermq')
 devtools::install_github('krlmlr/ulimit') # protect workers from memory overflow
 ```
@@ -27,6 +28,7 @@ In the [`develop`](https://github.com/mschubert/clustermq/tree/develop) branch, 
 
 ```r
 # install.packages('devtools')
+devtools::install_github('ropensci/rzmq') # this is required until XREQ/XREP sockets are on CRAN
 devtools::install_github('mschubert/clustermq', ref="develop")
 devtools::install_github('krlmlr/ulimit') # protect workers from memory overflow
 ```
