@@ -35,26 +35,9 @@ ssh <user@host>
 ssh -R 54709:localhost:6687 <user@host>
 ```
 
-Similarly, make sure these commands work on the **remote** machine:
-
-```sh
-# this needs to be configured for your user and password-less
-ssh localhost
-
-# test your remote forward *on host*
-# this creates a forward that is accessible from the host network,
-#   not only from localhost there
-ssh -g -N -L 6123:localhost:54709 localhost
-```
-
 If you get a warning or error try again with `ssh -v` to enable verbose output.
 
-If everything worked, you should have 2 SSH sessions still open:
-
-* the forward (`-R`) you started from your local machine
-* the forward (`-L`) you started from your remote machine
-
-Now, we can check with [`netcat`](https://en.wikipedia.org/wiki/Netcat) if everything plays together nicely:
+Now, we can check with [`netcat`](https://en.wikipedia.org/wiki/Netcat) if the forward is working:
 
 ```sh
 # set up an echo server using netcat on your local machine
@@ -62,7 +45,7 @@ Now, we can check with [`netcat`](https://en.wikipedia.org/wiki/Netcat) if every
 nc -l -p 6687
 
 # test the forward *from the remote machine*
-# this time, we connect to the local network forward we set up
-nc localhost 6123
+# this time, we connect to the forward we set up
+nc localhost 54709
 > write something that should show up on your local machine
 ```
