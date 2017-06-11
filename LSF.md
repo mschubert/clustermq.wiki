@@ -18,6 +18,7 @@ The option `clustermq.template.lsf` should point to a LSF template file like the
 #BSUB-q default                         # name of the queue
 ##BSUB-W {{ walltime | 6:00 }}          # walltime; not used by default
 
+ulimit -v $(( 1024 * {{ memory | 4096 }} ))
 R --no-save --no-restore -e \
     'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory | 4096 }})'
 ```
