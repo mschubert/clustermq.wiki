@@ -32,7 +32,7 @@ ssh <user@host>
 
 # test port forwarding from 54709 remote to 6687 local (ports are random)
 # if the fails you will not be able to use clustermq via SSH
-ssh -R 54709:localhost:6687 <user@host>
+ssh -R 54709:localhost:6687 <user@host> R --vanilla
 ```
 
 If you get a warning or error try again with `ssh -v` to enable verbose output.
@@ -43,4 +43,5 @@ If the forward itself works, set the following option in your `~/Rprofile`:
 options(clustermq.ssh.log = "~/ssh_proxy.log")
 ```
 
-This will create a log file *on the remote server*.
+This will create a log file *on the remote server* that will contain any errors
+that might have occurred during `ssh_proxy` startup.
