@@ -35,7 +35,11 @@ ssh <user@host>
 ssh -R 54709:localhost:6687 <user@host> R --vanilla
 ```
 
-If you get a warning or error try again with `ssh -v` to enable verbose output.
+If you get an `Command not found: R` error, make sure your `$PATH` is set up
+correctly in your `~/.bash_profile` and/or your `~/.bashrc` (depending on
+your cluster config you might need either).
+
+If you get a SSH warning or error try again with `ssh -v` to enable verbose output.
 
 If the forward itself works, set the following option in your `~/Rprofile`:
 
