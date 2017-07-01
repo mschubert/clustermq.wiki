@@ -5,7 +5,7 @@
 The `rzmq` package (which this package depends on) needs the system library ZeroMQ.
 
 ```sh
-sudo apt-get install -y libzmq3-dev # Ubuntu, Debian
+sudo apt-get install libzmq3-dev # Ubuntu, Debian
 brew install zeromq # Homebrew, Linuxbrew
 ```
 
@@ -19,7 +19,6 @@ The stable version of the package is available on the [`master`](https://github.
 
 ```r
 # install.packages('devtools')
-devtools::install_github('ropensci/rzmq') # until XREQ/XREP sockets are on CRAN
 devtools::install_github('mschubert/clustermq')
 ```
 
@@ -27,7 +26,6 @@ In the [`develop`](https://github.com/mschubert/clustermq/tree/develop) branch, 
 
 ```r
 # install.packages('devtools')
-devtools::install_github('ropensci/rzmq') # XREQ/XREP sockets are on CRAN
 devtools::install_github('mschubert/clustermq', ref="develop")
 ```
 
