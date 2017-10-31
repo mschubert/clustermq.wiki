@@ -20,7 +20,7 @@ The option `clustermq.template.lsf` should point to a LSF template file like the
 
 ulimit -v $(( 1024 * {{ memory | 4096 }} ))
 R --no-save --no-restore -e \
-    'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory | 4096 }})'
+    'clustermq:::worker("{{ master }}")'
 ```
 
 In this file, `#BSUB-*` defines command-line arguments to the `bsub` program.
