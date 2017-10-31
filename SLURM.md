@@ -19,7 +19,7 @@ The option `clustermq.template.slurm` should point to a SLURM template file like
 
 ulimit -v $(( 1024 * {{ memory | 4096 }} ))
 R --no-save --no-restore -e \
-    'clustermq:::worker("{{ job_name }}", "{{ master }}", {{ memory | 4096 }})'
+    'clustermq:::worker("{{ master }}")'
 ```
 
 In this file, `#SBATCH` defines command-line arguments to the `sbatch` program.
