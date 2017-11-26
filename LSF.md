@@ -19,8 +19,7 @@ The option `clustermq.template.lsf` should point to a LSF template file like the
 ##BSUB-W {{ walltime | 6:00 }}          # walltime; not used by default
 
 ulimit -v $(( 1024 * {{ memory | 4096 }} ))
-R --no-save --no-restore -e \
-    'clustermq:::worker("{{ master }}")'
+R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
 In this file, `#BSUB-*` defines command-line arguments to the `bsub` program.
