@@ -18,8 +18,7 @@ The option `clustermq.template.sge` should point to a SGE template file like the
 #$ -V                              # use environment variable
 
 ulimit -v $(( 1024 * {{ memory | 4096 }} ))
-R --no-save --no-restore -e \
-    'clustermq:::worker("{{ master }}")'
+R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
 In this file, `#$-*` defines command-line arguments to the `qsub` program.
