@@ -17,11 +17,15 @@ More details can be found at the [rzmq project README](https://github.com/ropens
 
 ### R package
 
-As this package is not yet available on [CRAN](https://cran.r-project.org/), the recommended way to install is via [`devtools`](https://github.com/hadley/devtools).
+The latest stable version is available [on CRAN](https://cran.r-project.org/package=clustermq).
 
-The stable version of the package is available on the [`master`](https://github.com/mschubert/clustermq) branch of the repository. For most users, we recommend you use this.
+Alternatively, it is also available on the [`master`](https://github.com/mschubert/clustermq) branch of the repository. For most users, we recommend you use this.
 
 ```r
+# from CRAN
+install.packages('clustermq')
+
+# from Github
 # install.packages('devtools')
 devtools::install_github('mschubert/clustermq')
 ```
