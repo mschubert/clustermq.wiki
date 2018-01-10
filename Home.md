@@ -87,4 +87,4 @@ Here, we compare how long it takes different HPC scheduler tools to submit, run 
 
 Testing code is available at [github.com/mschubert/clustermq-performance](https://github.com/mschubert/clustermq-performance).
 
-We find that `BatchJobs` is unable to process 10<sup>6</sup> calls or more but produces a reproducible `RSQLite` error. `batchtools` is able to process more function calls, but the file system practically limits it at about 10<sup>6</sup> calls. `clustermq` has no problems processing 10<sup>9</sup> calls, and is still more than faster than `batchtools` at 10<sup>6</sup> calls.
+We find that `BatchJobs` is unable to process 10<sup>6</sup> calls or more but produces a reproducible `RSQLite` error. `batchtools` is able to process more function calls, but the file system practically limits it at about 10<sup>6</sup> calls. `clustermq` has no problems processing 10<sup>9</sup> calls, and is still faster than `batchtools` at 10<sup>6</sup> calls.
