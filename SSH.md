@@ -17,6 +17,8 @@ We recommend that you [set up SSH keys](https://www.digitalocean.com/community/t
 
 ## Troubleshooting
 
+Before trying remote schedulers via SSH, make sure that the scheduler works when you first connect to the cluster and run a job from there.
+
 If the terminal is stuck at
 
 ```
