@@ -83,7 +83,7 @@ For many short-running jobs, however, this makes a difference.
 
 Here, we compare how long it takes different HPC scheduler tools to submit, run and collect function calls of negligible processing time (multiplying a numeric value by 2). This serves to quantify the maximum throughput we can reach with `BatchJobs`, `batchtools` and `clustermq`.
 
-![Overhead comparison](http://image.ibb.co/f5zYz6/plot.png)
+![Overhead comparison](http://image.ibb.co/cRgYNR/plot.png)
 
 Testing code is available at [github.com/mschubert/clustermq-performance](https://github.com/mschubert/clustermq-performance).
 
