@@ -10,13 +10,12 @@ options(
 The option `clustermq.template.lsf` should point to a LSF template file like the one below.
 
 ```r
-#BSUB-J {{ job_name }}                  # name of the job / array jobs
-#BSUB-g {{ job_group | /rzmq }}         # group the job belongs to
+#BSUB-J {{ job_name }}[1-{{ n_jobs }}]  # name of the job / array jobs
 #BSUB-o {{ log_file | /dev/null }}      # stdout + stderr
 #BSUB-M {{ memory | 4096 }}             # Memory requirements in Mbytes
 #BSUB-R rusage[mem={{ memory | 4096 }}] # Memory requirements in Mbytes
-#BSUB-q default                         # name of the queue
-##BSUB-W {{ walltime | 6:00 }}          # walltime; not used by default
+##BSUB-q default                        # name of the queue (uncomment)
+##BSUB-W {{ walltime | 6:00 }}          # walltime (uncomment)
 
 ulimit -v $(( 1024 * {{ memory | 4096 }} ))
 R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
