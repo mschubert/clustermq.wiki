@@ -60,15 +60,15 @@ It is not designed to provide optimal low-level cluster configuration (such as [
 
 For a full list of R packages available in the different categories, see the [CRAN HPC view](https://cran.r-project.org/web/views/HighPerformanceComputing.html).
 
-| | clustermq | BatchJobs<sup>1</sup> | multicore, parallel |
+| | clustermq | batchtools / BatchJobs<sup>1</sup> | multicore, parallel |
 | --- | --- | --- | --- |
 | Parallelization | jobs | jobs or processes | processes |
 | Schedulers | LSF, SGE, SLURM | LSF, SGE, Torque, PBS, SLURM | none |
 | Scalability | high | moderate<sup>[BatchJobs#96](https://github.com/tudo-r/BatchJobs/issues/96)</sup> | low |
 | Reproducible seeds | yes | yes | partial |
-| Backend | [ZeroMQ](http://zeromq.org/) | [RSQLite](https://cran.r-project.org/web/packages/RSQLite/index.html) | [`fork()`](https://en.wikipedia.org/wiki/Fork_(system_call)) |
+| Backend | [ZeroMQ](http://zeromq.org/) | nfs / [RSQLite](https://cran.r-project.org/web/packages/RSQLite/index.html) | [`fork()`](https://en.wikipedia.org/wiki/Fork_(system_call)) |
 | Load balancing | yes | no | yes<sup>`mc.preschedule=FALSE`</sup> |
-| Disk I/O | none | all arguments to call, per call<sup>2</sup> | none |
+| Disk I/O | none | file / db query per call<sup>2</sup> | none |
 | Overhead | TCP/IP packet per chunk | R process per function call<sup>2</sup> | negligible |
 | Transparent remote access | yes | SSH workers but not scheduler | no |
 
