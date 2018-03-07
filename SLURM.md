@@ -13,7 +13,7 @@ The option `clustermq.template.slurm` should point to a SLURM template file like
 #!/bin/sh
 #SBATCH --job-name={{ job_name }}
 #SBATCH --partition=default
-#SBATCH --output={{ log_file | /dev/null }}
+#SBATCH --output={{ log_file | /dev/null }} # you can add .%a for array index
 #SBATCH --error={{ log_file | /dev/null }}
 #SBATCH --mem-per-cpu={{ memory | 4096 }}
 #SBATCH --array=1-{{ n_jobs }}
