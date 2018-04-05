@@ -19,7 +19,7 @@ More details can be found at the [rzmq project README](https://github.com/ropens
 
 The latest stable version is available [on CRAN](https://cran.r-project.org/package=clustermq).
 
-Alternatively, it is also available on the [`master`](https://github.com/mschubert/clustermq) branch of the repository. For most users, we recommend you use this.
+Alternatively, it is also available on the [`master`](https://github.com/mschubert/clustermq) branch of the repository.
 
 ```r
 # from CRAN
