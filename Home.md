@@ -41,7 +41,9 @@ devtools::install_github('mschubert/clustermq', ref="develop")
 
 An HPC cluster's scheduler ensures that computing jobs are distributed to available worker nodes. Hence, this is what `clustermq` interfaces with in order to do computations.
 
-By default, we will take whichever scheduler we find and fall back on local processing. To set up a scheduler explicitly,  see the following links:
+By default, we will take whichever scheduler we find and fall back on local processing. This will work in most, but not all cases.
+
+To set up a scheduler explicitly,  see the following links:
 
 * [LSF](LSF)
 * [SGE](SGE)
