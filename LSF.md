@@ -3,7 +3,7 @@ In your `~/.Rprofile` on your computing cluster, set the following options:
 ```r
 options(
     clustermq.scheduler = "lsf",
-    clustermq.template.lsf = "/path/to/file/below"
+    clustermq.template = "/path/to/file/below"
 )
 ```
 
