@@ -47,7 +47,7 @@ To set up a scheduler explicitly,  see the following links:
 
 * [LSF](LSF)
 * [SGE](SGE)
-* [SLURM](SLURM)
+* [Slurm](SLURM)
 * [Torque](Torque)
 * [PBS](PBS)
 * if you want another scheduler, [open an issue](https://github.com/mschubert/clustermq/issues/new)
