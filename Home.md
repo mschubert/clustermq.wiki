@@ -48,6 +48,8 @@ To set up a scheduler explicitly,  see the following links:
 * [LSF](LSF)
 * [SGE](SGE)
 * [SLURM](SLURM)
+* [Torque](Torque)
+* [PBS](PBS)
 * if you want another scheduler, [open an issue](https://github.com/mschubert/clustermq/issues/new)
 
 You can also use the schedulers above [from your local machine via SSH](SSH).
