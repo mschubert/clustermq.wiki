@@ -58,13 +58,15 @@ You can also use the schedulers above [from your local machine via SSH](SSH).
 
 ### Compute environments
 
-In some cases, it may be necessary to activate a [specific computing environment](https://github.com/mschubert/clustermq/wiki/Environments) on the scheduler jobs prior to starting up the worker. This can be, for instance, because *R* was only installed in a specific environment or container.
+In some cases, it may be necessary to activate a specific computing environment on the scheduler jobs prior to starting up the worker. This can be, for instance, because *R* was only installed in a specific environment or container.
 
 Examples for such environments or containers are:
 
 * [Bash module](http://modules.sourceforge.net/) environments
 * [Conda](https://conda.io/docs/user-guide/overview.html) environments
 * [Docker](https://www.docker.com/)/[Singularity](https://singularity.lbl.gov/) containers
+
+These [can be added to the template file](https://github.com/mschubert/clustermq/wiki/Environments).
 
 ## Comparison to other packages
 
