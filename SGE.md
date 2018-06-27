@@ -16,6 +16,7 @@ The option `clustermq.template.sge` should point to a SGE template file like the
 #$ -o {{ log_file | /dev/null }}   # output file
 #$ -cwd                            # use pwd as work dir
 #$ -V                              # use environment variable
+#$ -t 1-{{ n_jobs }}               # submit jobs as array
 
 ulimit -v $(( 1024 * {{ memory | 4096 }} ))
 R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
