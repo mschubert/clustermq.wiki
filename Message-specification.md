@@ -8,13 +8,13 @@ Below, the message `id` is listed with the additional fields per message.
 
 `WORKER_UP`
 
-* Message ID indicating worker is accepting jobs
+* Message ID indicating worker is accepting data
 * Field has to be `worker_id` to master or empty to ssh_proxy
 * Answer is serialized common data (`fun`, `const`, and `seed`) or `redirect` (with URL where worker can get data)
 
 `WORKER_READY`
 
-* Message ID indicating worker is accepting jobs
+* Message ID indicating worker is accepting chunks
 * It may contain the field `result` with a finished chunk
 * If processing failed, `result` is an object of type `error`
 * If success, `result` is a list with the following vectors:
