@@ -76,7 +76,7 @@ The convention here is
 
 ### Batch processing, no proxy
 
-This is the default use case for `Q`, `Q_rows`. It will set the common data (function to call, constant arguments, exported data, random seed) once and then provide chunks of arguments as `data.frame`s for batch processing.
+This is the default use case for `Q`, `Q_rows`. It will set the common data (`DO_SETUP`; function to call, constant arguments, exported data, random seed) once and then provide chunks of arguments (`DO_CHUNK`) as `data.frame`s for batch processing.
 
 * `WORKER_UP`
   * `DO_SETUP`
