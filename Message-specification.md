@@ -42,11 +42,10 @@ Below, the message `id` is listed with the additional fields per message.
 * Field has to be `chunk`, a `data.frame` where each row is a call and columns are arguments
 * Row names of `chunk` are used as call IDs
 
-`DO_CALL`
+`DO_CALL` (new in `0.8.5`)
 
-* ***not yet implemented, likely to support drake***
-* Perform a specific function call
-* Needs fields of both `DO_SETUP` and `DO_CHUNK`
+* Evaluate a specific expression on the worker
+* Needs fields `expr` (the expression to be evaluated) and `env` (list environment to evaluate it in)
 
 `WORKER_WAIT`
 
@@ -69,7 +68,9 @@ The convention here is
 * worker > master
   * master > worker
 
-### Single-use workers, no proxy
+### Batch processing, no proxy
+
+This is the default use case for `Q`, `Q_rows`. It will set the common data (function to call, constant arguments, exported data, random seed) once and then provide chunks of arguments as `data.frame`s for batch processing.
 
 * `WORKER_UP`
   * `DO_SETUP`
@@ -79,10 +80,13 @@ The convention here is
   * `WORKER_STOP`
 * `WORKER_DONE`
 
-### drake *(proposed, not implemented)*
+### Evaluating custom expressions
 
-* `WORKER_UP` *[repeat]*
+This can be mixed with batch processing, as long as `DO_SETUP` is called before `DO_CHUNK` (otherwise it will cause `WORKER_ERROR` on token mismatch).
+
+* `WORKER_UP` or `WORKER_READY` *[repeat]*
   * `DO_CALL` *[repeat]*
-* `WORKER_UP`
+* `WORKER_READY`
   * `WORKER_STOP`
 * `WORKER_DONE`
+
