@@ -136,7 +136,9 @@ These can be implemented the following way:
 
 This can be mixed with batch processing, as long as `DO_SETUP` is called before `DO_CHUNK` (otherwise it will cause `WORKER_ERROR` on token mismatch).
 
-* `WORKER_UP` or `WORKER_READY` *[repeat]*
+* `WORKER_UP`
+  * `DO_SETUP` or `DO_CALL`
+* `WORKER_READY` *[repeat]*
   * `DO_CALL` *[repeat]*
 * `WORKER_READY`
   * `WORKER_STOP`
