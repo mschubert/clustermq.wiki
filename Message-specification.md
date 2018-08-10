@@ -129,7 +129,24 @@ This is the default use case for `Q`, `Q_rows`. It will set the common data (`DO
 These can be implemented the following way:
 
 ```r
-#TODO: write example
+w$set_common_data(...)
+
+while(work remaining or workers running) {
+    msg = w$receive_data() # wait until a worker is ready
+    if (msg$id == "WORKER_UP") { # treat same as WORKER_READY if no common data
+        w$send_common_data()
+    } else if (msg$id == "WORKER_READY") {
+        if (work remaining)
+            w$send_job_data(data.frame with arguments for all calls of this chunk)
+        else
+            w$send_shutdown_worker()
+        # ..handle your result..
+    } else if (msg$id == "WORKER_DONE") {
+        w$disconnect_worker()
+    } else if (msg$id == "WORKER_ERROR") {
+        stop("processing error")
+    }
+}
 ```
 
 ## Evaluating custom expressions
@@ -137,7 +154,7 @@ These can be implemented the following way:
 This can be mixed with batch processing, as long as `DO_SETUP` is called before `DO_CHUNK` (otherwise it will cause `WORKER_ERROR` on token mismatch).
 
 * `WORKER_UP`
-  * `DO_SETUP` or `DO_CALL`
+  * `DO_SETUP` or `DO_CALL` (e.g. to export commonly used data)
 * `WORKER_READY` *[repeat]*
   * `DO_CALL` *[repeat]*
 * `WORKER_READY`
@@ -147,5 +164,22 @@ This can be mixed with batch processing, as long as `DO_SETUP` is called before 
 These can be implemented the following way:
 
 ```r
-#TODO: write example
+w$set_common_data(...) # optional, if common data required
+
+while(work remaining or workers running) {
+    msg = w$receive_data() # wait until a worker is ready
+    if (msg$id == "WORKER_UP") { # treat same as WORKER_READY if no common data
+        w$send_common_data()
+    } else if (msg$id == "WORKER_READY") {
+        if (work remaining)
+            w$send_call(expr, env)
+        else
+            w$send_shutdown_worker()
+        # ..handle your result..
+    } else if (msg$id == "WORKER_DONE") {
+        w$disconnect_worker()
+    } else if (msg$id == "WORKER_ERROR") {
+        stop("processing error")
+    }
+}
 ```
