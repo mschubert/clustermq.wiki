@@ -107,7 +107,7 @@ w$disconnect_worker()
 
 *no documentation yet*
 
-## Control flow stages
+# Control flow stages
 
 The convention here is
 
