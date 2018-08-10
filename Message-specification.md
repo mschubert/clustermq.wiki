@@ -26,7 +26,13 @@ Below, the message `id` is listed with the additional fields per message.
 
 * Message ID indicating worker is shutting down
 * Worker will send this in response to `WORKER_STOP`
-* Field has to be `time` with a object returned by `Sys.time()`
+* Field has to be `time` (from `Sys.time()`), `mem` (max memory used) and `calls` (number of processed calls)
+
+`WORKER_ERROR`
+
+* Some error occurred in processing flow (not the function calls themselves)
+* Field `msg` is describing the error
+* Master will shut down after receiving this signal
 
 ### Master
 
