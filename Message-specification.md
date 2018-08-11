@@ -131,7 +131,7 @@ These can be implemented the following way:
 ```r
 w$set_common_data(...)
 
-while(work remaining or workers running) {
+while(work remaining or w$workers_running > 0) {
     msg = w$receive_data() # wait until a worker is ready
     if (msg$id == "WORKER_UP") { # treat same as WORKER_READY if no common data
         w$send_common_data()
@@ -166,7 +166,7 @@ These can be implemented the following way:
 ```r
 w$set_common_data(...) # optional, if common data required
 
-while(work remaining or workers running) {
+while(work remaining or w$workers_running > 0) {
     msg = w$receive_data() # wait until a worker is ready
     if (msg$id == "WORKER_UP") { # treat same as WORKER_READY if no common data
         w$send_common_data()
