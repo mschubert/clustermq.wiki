@@ -11,7 +11,7 @@ The option `clustermq.template.lsf` should point to a LSF template file like the
 
 ```r
 #BSUB-J {{ job_name }}[1-{{ n_jobs }}]  # name of the job / array jobs
-#BSUB-o {{ log_file | /dev/null }}      # stdout + stderr
+#BSUB-o {{ log_file | /dev/null }}      # stdout + stderr; %I for array index
 #BSUB-M {{ memory | 4096 }}             # Memory requirements in Mbytes
 #BSUB-R rusage[mem={{ memory | 4096 }}] # Memory requirements in Mbytes
 ##BSUB-q default                        # name of the queue (uncomment)
