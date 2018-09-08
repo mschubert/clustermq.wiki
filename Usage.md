@@ -19,7 +19,6 @@ Behavior can further be fine-tuned using the options below:
         `n_jobs` the latter will be overall limit
  * `chunk_size` - How many calls a worker should process before reporting back
         to the master. Default: every worker will report back 100 times total
- * `wait_time` - How long the master should wait between checking for results
 
 The full documentation is available by typing `?Q`.
 
