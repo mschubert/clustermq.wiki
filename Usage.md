@@ -1,4 +1,4 @@
-# Arguments
+# The `Q` function
 
 The following arguments are supported by `Q`:
 
