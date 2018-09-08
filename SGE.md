@@ -7,7 +7,7 @@ options(
 )
 ```
 
-The option `clustermq.template.sge` should point to a SGE template file like the one below.
+The option `clustermq.template` should point to a SGE template file like the one below.
 
 ```r
 #$ -N {{ job_name }}               # job name
