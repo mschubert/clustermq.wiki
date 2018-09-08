@@ -7,7 +7,7 @@ options(
 )
 ```
 
-The option `clustermq.template.slurm` should point to a SLURM template file like the one below.
+The option `clustermq.template` should point to a SLURM template file like the one below.
 
 ```r
 #!/bin/sh
