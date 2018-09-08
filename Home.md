@@ -4,8 +4,8 @@
 
 ### [Configuration](https://github.com/mschubert/clustermq/wiki/Configuration)
 * [Setting up the scheduler](https://github.com/mschubert/clustermq/wiki/Configuration#setting-up-the-scheduler)
-* [Remote via SSH](https://github.com/mschubert/clustermq/wiki/SSH)
 * [Compute environments](https://github.com/mschubert/clustermq/wiki/Configuration#compute-environments)
+* [Remote via SSH](https://github.com/mschubert/clustermq/wiki/SSH)
 
 ### Usage
 * Basic arguments
