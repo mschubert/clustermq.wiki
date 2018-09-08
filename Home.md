@@ -5,7 +5,7 @@
 ### [Configuration](https://github.com/mschubert/clustermq/wiki/Configuration)
 * [Setting up the scheduler](https://github.com/mschubert/clustermq/wiki/Configuration#setting-up-the-scheduler)
 * [Compute environments](https://github.com/mschubert/clustermq/wiki/Configuration#compute-environments)
-* [Remote via SSH](https://github.com/mschubert/clustermq/wiki/SSH)
+* [SSH connector](https://github.com/mschubert/clustermq/wiki/Configuration#ssh-connector)
 
 ### [Usage](https://github.com/mschubert/clustermq/wiki/Usage)
 * [The `Q` function](https://github.com/mschubert/clustermq/wiki/Usage#the-q-function)
