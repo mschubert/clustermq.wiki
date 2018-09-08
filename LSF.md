@@ -7,7 +7,7 @@ options(
 )
 ```
 
-The option `clustermq.template.lsf` should point to a LSF template file like the one below.
+The option `clustermq.template` should point to a LSF template file like the one below.
 
 ```r
 #BSUB-J {{ job_name }}[1-{{ n_jobs }}]  # name of the job / array jobs
