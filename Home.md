@@ -8,7 +8,7 @@
 * [Remote via SSH](https://github.com/mschubert/clustermq/wiki/SSH)
 
 ### [Usage](https://github.com/mschubert/clustermq/wiki/Usage)
-* [Arguments](https://github.com/mschubert/clustermq/wiki/Usage#arguments)
+* [The `Q` function](https://github.com/mschubert/clustermq/wiki/Usage#the-q-function)
 * [Examples](https://github.com/mschubert/clustermq/wiki/Usage#examples)
 * [As parallel `foreach` backend](https://github.com/mschubert/clustermq/wiki/Usage#as-parallel-foreach-backend)
 * [With `drake`](https://github.com/mschubert/clustermq/wiki/Usage#with-drake)
