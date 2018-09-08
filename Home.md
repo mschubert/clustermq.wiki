@@ -14,6 +14,8 @@
 ### Technical documentation
 * Worker API
 * [Message specification](https://github.com/mschubert/clustermq/wiki/Message-specification)
+
+### Scheduler templates
 * [LSF](https://github.com/mschubert/clustermq/wiki/LSF)
 * [SGE](https://github.com/mschubert/clustermq/wiki/SGE)
 * [SLURM](https://github.com/mschubert/clustermq/wiki/SLURM)
