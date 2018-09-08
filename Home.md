@@ -7,10 +7,10 @@
 * [Compute environments](https://github.com/mschubert/clustermq/wiki/Configuration#compute-environments)
 * [Remote via SSH](https://github.com/mschubert/clustermq/wiki/SSH)
 
-### Usage
-* Basic arguments
-* As parallel `foreach` backend
-* With `drake`
+### [Usage](https://github.com/mschubert/clustermq/wiki/Usage)
+* [Basic arguments](https://github.com/mschubert/clustermq/wiki/Usage#basic-arguments)
+* [As parallel `foreach` backend](https://github.com/mschubert/clustermq/wiki/Usage#as-parallel-foreach-backend)
+* [With `drake`](https://github.com/mschubert/clustermq/wiki/Usage#with-drake)
 
 ### [Comparison to other packages](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages)
 * [Features](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages#features)
