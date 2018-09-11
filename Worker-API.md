@@ -21,4 +21,4 @@ cmq_master <- function(config){
 
 # Extending `clustermq`
 
-...
+An example of how this is implemented can be found here: https://github.com/ropensci/drake/blob/master/R/clustermq.R
