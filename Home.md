@@ -1,4 +1,4 @@
-## User guide
+# User guide
 
 ### [Installation](https://github.com/mschubert/clustermq/wiki/Installation)
 * [ZeroMQ](https://github.com/mschubert/clustermq/wiki/Installation#zeromq)
@@ -23,7 +23,7 @@
 * [Features](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages#features)
 * [Performance](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages#performance)
 
-## Technical documentation
+# Technical documentation
 
 ### [Worker API](https://github.com/mschubert/clustermq/wiki/Worker-API)
 * [API basics](https://github.com/mschubert/clustermq/wiki/Worker-API#api-basics)
@@ -33,7 +33,7 @@
 * [Messages per type](https://github.com/mschubert/clustermq/wiki/Message-specification#messages-per-type)
 * [Control flow stages](https://github.com/mschubert/clustermq/wiki/Message-specification#control-flow-stages)
 
-## Appendix: Scheduler templates
+# Appendix: Scheduler templates
 * [LSF](https://github.com/mschubert/clustermq/wiki/LSF)
 * [SGE](https://github.com/mschubert/clustermq/wiki/SGE)
 * [SLURM](https://github.com/mschubert/clustermq/wiki/SLURM)
