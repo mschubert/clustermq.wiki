@@ -1,4 +1,30 @@
-# ...
+# Debugging workers
+
+Function calls evaluated by workers are wrapped in event handlers, which means that even if a call evaluation throws an error, this should be reported back to the main R session.
+
+However, there are reasons why workers might crash, and in which case they can not report back. These include:
+
+* A segfault in a low-level process
+* Process kill due to resource constraints (e.g. walltime)
+* Reaching the wait timeout without any signal from the master process
+* Probably others
+
+In this case, it is useful to have the worker(s) create a log file that will also include events that are not reported back. It can be requested using:
+
+```r
+Q(..., log_file="/path/to.file")
+```
+
+Note that `log_file` is a template field of your scheduler script, and hence needs to be present there in order for this to work. The default templates all have this field included.
+
+In order to log each worker separately, some schedulers support wildcards in their log file names. For instance:
+
+* LSF: `log_file="/path/to.file.%I"`
+* Slurm: `log_file="/path/to.file.%a"`
+
+Your scheduler documentation will have more details about the available options.
+
+When reporting a bug that includes worker crashes, please always include a log file.
 
 # SSH
 
