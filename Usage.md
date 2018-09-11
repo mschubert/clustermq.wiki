@@ -66,7 +66,7 @@ Q(fx, x=list(iris), n_jobs=1)
 
 # As parallel `foreach` backend
 
-The `foreach` package provides an interface to perform repeated tasks on different backends. While it can perform the function of simple loops using `%do%`:
+The [`foreach`](https://cran.r-project.org/package=foreach) package provides an interface to perform repeated tasks on different backends. While it can perform the function of simple loops using `%do%`:
 
 ```r
 x = foreach(i=1:3) %do% sqrt(i)
@@ -89,4 +89,16 @@ As [BiocParallel](http://bioconductor.org/packages/release/bioc/html/BiocParalle
 
 # With `drake`
 
-...
+The [`drake`](https://github.com/ropensci/drake) package enables users to define a dependency structure of different function calls, and only evaluate them if the underlying data changed.
+
+> drake — or, Data Frames in R for Make — is a general-purpose workflow manager for data-driven tasks. It rebuilds intermediate data objects when their dependencies change, and it skips work when the results are already up to date. Not every runthrough starts from scratch, and completed workflows have tangible evidence of reproducibility. drake also supports scalability, parallel computing, and a smooth user experience when it comes to setting up, deploying, and maintaining data science projects.
+
+It can use `clustermq` to perform calculations as jobs:
+
+```r
+library(drake)
+load_mtcars_example()
+# clean(destroy = TRUE)
+# options(clustermq.scheduler = "multicore")
+make(my_plan, parallelism = "clustermq", jobs = 2, verbose = 4)
+```
