@@ -25,8 +25,9 @@
 
 ## Technical documentation
 
-### Worker API
-* [...]()
+### [Worker API](https://github.com/mschubert/clustermq/wiki/Worker-API)
+* [API basics](https://github.com/mschubert/clustermq/wiki/Worker-API#api-basics)
+* [Extending `clustermq`](https://github.com/mschubert/clustermq/wiki/Worker-API#extending-clustermq)
 
 ### [Message specification](https://github.com/mschubert/clustermq/wiki/Message-specification)
 * [Messages per type](https://github.com/mschubert/clustermq/wiki/Message-specification#messages-per-type)
