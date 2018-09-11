@@ -1,5 +1,3 @@
-
-
 # Base API and schedulers
 
 The main worker functions are wrapped in an `R6` class with the name of `QSys`. This provides a standardized API to the [lower-level messages](https://github.com/mschubert/clustermq/wiki/Message-specification) that are sent via [`rzmq`](https://github.com/ropensci/rzmq).
@@ -82,7 +80,6 @@ If the worker has finished processing, it will send a message with the field `re
 * `warnings` - a list with warning messages of individual calls
 * `errors` - a list with error messages of individual calls
 
-
 ```r
 msg = w$receive_data()
 if (!is.null(msg$result)) {
@@ -92,25 +89,39 @@ if (!is.null(msg$result)) {
 
 # Custom calls
 
-# Main event loop
+Apart from sending common and iterated data that the worker will process in chunks, it is also possible to send arbitrary calls that it will evaluate. It needs the following fields:
+
+* `expr` - the expression to be evaluated
+* `env` - list with all additional objects required to perform the call
+* `ref` - an identifier for the call; will default to the expression itself
 
 ```r
-cmq_master <- function(config){
-  on.exit(config$workers$finalize())
-  while (not all results are in){
-    msg <- config$workers$receive_data()
-    cmq_conclude_build(msg = msg, config = config)
-    if (!identical(msg$token, "set_common_data_token")){
-      config$workers$send_common_data()
-    } else if (cmq_work_remains(config)){
-      cmq_send_target(config)
-    } else {
-      config$workers$send_shutdown_worker()
-    }
-  }
-  if (config$workers$cleanup())
-    on.exit()
-}
+w$send_call(expr, env=list(...), ref="mycall1")
 ```
 
-An example of how this is implemented can be found here: https://github.com/ropensci/drake/blob/master/R/clustermq.R
+# Main event loop
+
+Putting the above together together in an event loop, we get what is essentially implemented in `master`.
+
+```r
+w = workers(3)
+on.exit(w$finalize())
+
+while (we have new work to send) {
+    msg = w$receive_data()
+
+    if (!is.null(msg$result))
+        # handle result
+
+    if (msg$token != <token>)
+        w$send_common_data()
+    else
+        w$send_job_data(...)
+}
+
+# if proper cleanup is successful, cancel kill-on-exit
+if (w$cleanup())
+    on.exit()
+```
+
+A loop of a similar structure can be used to extend `clustermq`. As an example, [this was done by `drake`](https://github.com/ropensci/drake/blob/master/R/clustermq.R) using common data and custom calls only (no iterated chunks).
