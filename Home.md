@@ -26,8 +26,12 @@
 # Technical documentation
 
 ### [Worker API](https://github.com/mschubert/clustermq/wiki/Worker-API)
-* [API basics](https://github.com/mschubert/clustermq/wiki/Worker-API#api-basics)
-* [Extending `clustermq`](https://github.com/mschubert/clustermq/wiki/Worker-API#extending-clustermq)
+* [Base API and schedulers](https://github.com/mschubert/clustermq/wiki/Worker-API#base-api-and-schedulers)
+* [Worker startup](https://github.com/mschubert/clustermq/wiki/Worker-API#worker-startup)
+* [Common data and exports](https://github.com/mschubert/clustermq/wiki/Worker-API#common-data-and-exports)
+* [Iterated data](https://github.com/mschubert/clustermq/wiki/Worker-API#iterated-data)
+* [Custom calls](https://github.com/mschubert/clustermq/wiki/Worker-API#custom-calls)
+* [Main event loop](https://github.com/mschubert/clustermq/wiki/Worker-API#main-event-loop)
 
 ### [Message specification](https://github.com/mschubert/clustermq/wiki/Message-specification)
 * [Messages per type](https://github.com/mschubert/clustermq/wiki/Message-specification#messages-per-type)
