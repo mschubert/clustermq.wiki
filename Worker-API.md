@@ -36,11 +36,11 @@ This is achieved by the call to R common to all schedulers:
 R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
-On the master's side, we wait until a worker sends data:
+On the master's side, we wait until a worker connects:
 
 ```r
 # this will block until a worker is ready
-w$receive_data()
+msg = w$receive_data()
 ```
 
 # Common data and exports
@@ -52,19 +52,43 @@ Workers will start up without any knowledge of what they should process or how. 
 * `export` - objects that will be exported to the workers' `.GlobalEnv`
 * `rettype` - character string which data type to return; e.g. `list`, `logical`
 * `common_seed` - random seed for function calls; will be offset by job ID
-* `token` - character string to identify this data set
+* `token` - character string to identify this data set; this is optional, if an automatically generated token will be returned if none is given
 
 ```r
 # create a reusable, serialized ZeroMQ object with the common data on the master
 w$set_common_data(fun, const, export, rettype, common_seed, token)
 ```
 
+Workers that connect to the master will send a list with a field `token`. This can be used to check if the worker already received the common data it is supposed to work on.
+
 ```r
-# send this object to a worker
-w$send_common_data()
+if (msg$token != <token>)
+    w$send_common_data()
 ```
 
 # Iterated data
+
+If the worker has already received the common data, we can send it a chunk of iterated arguments to work on. These are passed as a list of iterables, e.g. a `data.frame` with a column for each iterated argument.
+
+It also needs to have a column with name `<space>id<space>`, which will be used to identify each call.
+
+```r
+chunk = data.frame(arg1=1:5, arg2=5:1, ` id `=1:5)
+w$send_job_data(chunk)
+```
+
+If the worker has finished processing, it will send a message with the field `result` that is a list, containing:
+* `result` - a named rettype with results
+* `warnings` - a list with warning messages of individual calls
+* `errors` - a list with error messages of individual calls
+
+
+```r
+msg = w$receive_data()
+if (!is.null(msg$result)) {
+    # store result here, handle errors/warnings if required
+}
+```
 
 # Custom calls
 
