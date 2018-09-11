@@ -66,7 +66,26 @@ Q(fx, x=list(iris), n_jobs=1)
 
 # As parallel `foreach` backend
 
-...
+The `foreach` package provides an interface to perform repeated tasks on different backends. While it can perform the function of simple loops using `%do%`:
+
+```r
+x = foreach(i=1:3) %do% sqrt(i)
+```
+
+it can also perform these operations in parallel using `%dopar%`:
+
+```r
+x = foreach(i=1:3) %dopar% sqrt(i)
+```
+
+The latter allows registering different handlers for parallel execution, where we can use `clustermq`:
+
+```r
+clustermq::register_dopar_cmq(n_jobs=2, memory=1024) # this accepts same arguments as `Q`
+x = foreach(i=1:3) %dopar% sqrt(i) # this will be executed as jobs
+```
+
+As [BiocParallel](http://bioconductor.org/packages/release/bioc/html/BiocParallel.html) uses `foreach` too, this means we can run all packages that use `BiocParallel` on the cluster as well.
 
 # With `drake`
 
