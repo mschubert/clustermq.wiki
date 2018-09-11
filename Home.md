@@ -13,12 +13,13 @@
 * [As parallel `foreach` backend](https://github.com/mschubert/clustermq/wiki/Usage#as-parallel-foreach-backend)
 * [With `drake`](https://github.com/mschubert/clustermq/wiki/Usage#with-drake)
 
+### [Troubleshooting](https://github.com/mschubert/clustermq/wiki/Troubleshooting)
+* [Debugging workers](https://github.com/mschubert/clustermq/wiki/Troubleshooting#debugging-workers)
+* [SSH](https://github.com/mschubert/clustermq/wiki/Troubleshooting#ssh)
+
 ### [Comparison to other packages](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages)
 * [Features](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages#features)
 * [Performance](https://github.com/mschubert/clustermq/wiki/Comparison-to-other-packages#performance)
-
-### Contributing
-* Bug reports
 
 ### Technical documentation
 * Worker API
