@@ -33,9 +33,9 @@
 * [Custom calls](https://github.com/mschubert/clustermq/wiki/Worker-API#custom-calls)
 * [Main event loop](https://github.com/mschubert/clustermq/wiki/Worker-API#main-event-loop)
 
-### [Message specification](https://github.com/mschubert/clustermq/wiki/Message-specification)
-* [Messages per type](https://github.com/mschubert/clustermq/wiki/Message-specification#messages-per-type)
-* [Control flow stages](https://github.com/mschubert/clustermq/wiki/Message-specification#control-flow-stages)
+### [ZeroMQ message specification](https://github.com/mschubert/clustermq/wiki/ZeroMQ-message-specification)
+* [Messages per type](https://github.com/mschubert/clustermq/wiki/ZeroMQ-message-specification#messages-per-type)
+* [Control flow stages](https://github.com/mschubert/clustermq/wiki/ZeroMQ-message-specification#control-flow-stages)
 
 # Appendix: Scheduler templates
 * [LSF](https://github.com/mschubert/clustermq/wiki/LSF)
