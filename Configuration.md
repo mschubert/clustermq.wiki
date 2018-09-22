@@ -27,14 +27,15 @@ Examples for such environments or containers are:
 
 There are reasons why you might prefer to not to work on the computing cluster directly but rather on your local machine instead. [Rstudio](https://www.rstudio.com/) is an excellent local IDE, it's more responsive than and feature-rich than browser-based solutions ([RStudio server](https://www.rstudio.com/products/rstudio/download-server/), [Project Jupyter](http://jupyter.org/)), and it avoids X forwarding issues when you want to look at plots you just made.
 
-Using this setup, however, you lost access to the computing cluster. Instead, you had to copy your data there, and then submit individual scripts as jobs, aggregating the data in the end again. `clustermq` is trying to solve this by providing a transparent SSH interface (available in the [`develop`](https://github.com/mschubert/clustermq/tree/develop) branch).
+Using this setup, however, you lost access to the computing cluster. Instead, you had to copy your data there, and then submit individual scripts as jobs, aggregating the data in the end again. `clustermq` is trying to solve this by providing a transparent SSH interface.
 
 In order to use `clustermq` from your local machine, the package needs to be installed on both there and on the computing cluster. On the computing cluster, [set up your scheduler](https://github.com/mschubert/clustermq/wiki#setting-up-the-scheduler) and make sure `clustermq` runs there without problems. On your local machine, add the following options in your `~/.Rprofile`:
 
 ```r
 options(
     clustermq.scheduler = "ssh",
-    clustermq.ssh.host = "user@host" # use your user and host, obviously
+    clustermq.ssh.host = "user@host", # use your user and host, obviously
+    clustermq.ssh.log = "~/cmq_ssh.log" # log for easier debugging
 )
 ```
 
