@@ -1,1 +1,1 @@
-Documentation for `clustermq`
+Documentation for `clustermq`.
