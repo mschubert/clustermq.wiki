@@ -4,7 +4,7 @@ This is a feature comparison of R packages that provide high-level parallelizati
 
 It is not designed to provide optimal low-level cluster configuration (such as [`rmpi`](https://cran.r-project.org/web/packages/Rmpi/index.html), [`nws`](https://cran.r-project.org/web/packages/nws/index.html), but also [`snow`](https://cran.r-project.org/package=snow)) or a full-fledged workflow system (such as [`flowr`](https://github.com/sahilseth/flowr) or [Snakemake](https://snakemake.readthedocs.io/en/latest/)).
 
-For a full list of R packages available in the different categories, see the [CRAN HPC view](https://cran.r-project.org/web/views/HighPerformanceComputing.html).
+For a full list of R packages available in the different categories, see the [CRAN HPC task view](https://cran.r-project.org/web/views/HighPerformanceComputing.html).
 
 | | clustermq | batchtools / BatchJobs<sup>1</sup> | multicore, parallel |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ For a full list of R packages available in the different categories, see the [CR
 | Overhead | TCP/IP packet per chunk | R process per function call<sup>2</sup> | negligible |
 | Transparent remote access | yes | SSH workers but not scheduler | no |
 
-<sup>1</sup> There is also a [`batch`](https://cran.r-project.org/web/packages/batch/index.html) package that was last updated in 2013 and superseded by [`BatchJobs`](https://github.com/tudo-r/BatchJobs)<br/>
+<sup>1</sup> There are also more specialized packages like [`batch`](https://cran.r-project.org/web/packages/batch/index.html) and [`rslurm`](https://cran.r-project.org/web/packages/rslurm/index.html). See the [HPC task view](https://cran.r-project.org/web/views/HighPerformanceComputing.html) for details.<br/>
 <sup>2</sup> The documentation states one R process per chunk
 
 # Performance
