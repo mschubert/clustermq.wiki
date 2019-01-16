@@ -12,7 +12,7 @@ The option `clustermq.template` should point to a PBS template file like the one
 ```r
 #PBS -N {{ job_name }}
 #PBS -l select=1:ncpus={{ cores | 1 }}
-#PBS -l nodes={{ n_jobs }}:ppn=1
+#PBS -l nodes=1:ppn={{ n_jobs }}
 #PBS -l walltime={{ walltime | 1:00:00 }}
 #PBS -q default
 #PBS -o {{ log_file | /dev/null }}
