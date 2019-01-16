@@ -5,6 +5,7 @@
 * [R package](https://github.com/mschubert/clustermq/wiki/Installation#r-package)
 
 ### [Configuration](https://github.com/mschubert/clustermq/wiki/Configuration)
+* [Testing locally](https://github.com/mschubert/clustermq/wiki/Configuration#testing-locally)
 * [Setting up the scheduler](https://github.com/mschubert/clustermq/wiki/Configuration#setting-up-the-scheduler)
 * [Compute environments](https://github.com/mschubert/clustermq/wiki/Configuration#compute-environments)
 * [SSH connector](https://github.com/mschubert/clustermq/wiki/Configuration#ssh-connector)
