@@ -1,3 +1,18 @@
+# Testing locally
+
+`clustermq` supports two local modes that do not involve any scheduler. They are useful to test whether your function is working as intended:
+
+* local (this is the default mode if no schedulers are recognized)
+* multicore (uses `parallel::mcparallel` on Linux and OS-X)
+
+You can activate them by setting the option (or adding it in your `~/.Rprofile`):
+
+```r
+options(clustermq.scheduler = "multicore") # or "local"
+```
+
+Local mode will iterate over the arguments on your local machine without involving any messaging. Multicore will run the full network processing between local threads (be careful with memory, function arguments will be serialized and copied).
+
 # Setting up the scheduler
 
 An HPC cluster's scheduler ensures that computing jobs are distributed to available worker nodes. Hence, this is what `clustermq` interfaces with in order to do computations.
