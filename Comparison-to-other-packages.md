@@ -9,7 +9,7 @@ For a full list of R packages available in the different categories, see the [CR
 | | clustermq | batchtools / BatchJobs<sup>1</sup> | multicore, parallel |
 | --- | --- | --- | --- |
 | Parallelization | jobs | jobs or processes | processes |
-| Schedulers | LSF, SGE, SLURM | LSF, SGE, Torque, PBS, SLURM | none |
+| Schedulers | LSF, SGE, SLURM, Torque, PBS | LSF, SGE, SLURM, Torque, PBS, OpenLava, Docker Swarm | none |
 | Scalability | high | moderate<sup>[BatchJobs#96](https://github.com/tudo-r/BatchJobs/issues/96)</sup> | low |
 | Reproducible seeds | yes | yes | partial |
 | Backend | [ZeroMQ](http://zeromq.org/) | nfs / [RSQLite](https://cran.r-project.org/web/packages/RSQLite/index.html) | [`fork()`](https://en.wikipedia.org/wiki/Fork_(system_call)) |
