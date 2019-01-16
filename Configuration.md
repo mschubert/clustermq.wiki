@@ -11,7 +11,7 @@ You can activate them by setting the option (or adding it in your `~/.Rprofile`)
 options(clustermq.scheduler = "multicore") # or "local"
 ```
 
-Local mode will iterate over the arguments on your local machine without involving any messaging. Multicore will run the full network processing between local threads (be careful with memory, function arguments will be serialized and copied).
+Local mode will iterate over the arguments on your local machine without involving any messaging. Multicore will run the full network processing between local R sessions (be careful with memory, function arguments will be serialized and copied).
 
 # Setting up the scheduler
 
