@@ -12,7 +12,7 @@ However, there are reasons why workers might crash, and in which case they can n
 In this case, it is useful to have the worker(s) create a log file that will also include events that are not reported back. It can be requested using:
 
 ```r
-Q(..., log_file="/path/to.file")
+Q(..., template=list(log_file="/path/to.file"))
 ```
 
 Note that `log_file` is a template field of your scheduler script, and hence needs to be present there in order for this to work. The default templates all have this field included.
