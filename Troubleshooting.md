@@ -56,7 +56,7 @@ If you get a SSH warning or error try again with `ssh -v` to enable verbose outp
 
 If the forward itself works, set the following option in your *local* `~/.Rprofile`:
 
-```
+```r
 options(clustermq.ssh.log = "~/ssh_proxy.log")
 ```
 
