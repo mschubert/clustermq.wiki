@@ -3,12 +3,12 @@
 The `rzmq` package (which this package depends on) needs the system library ZeroMQ.
 
 ```sh
-# You can skip this step on Windows and OS-X, the rzmq binary has it
-brew install zeromq # Linuxbrew, Homebrew on OS-X
+# You can skip this step on Windows and macOS, the rzmq binary has it
+brew install zeromq # Linuxbrew, Homebrew on macOS
 conda install zeromq # Conda
 sudo apt-get install libzmq3-dev # Ubuntu
 sudo yum install zeromq3-devel # Fedora
-pacman -S zeromq # Archlinux
+pacman -S zeromq # Arch Linux
 ```
 
 More details can be found at the [rzmq project README](https://github.com/ropensci/rzmq#installation).
